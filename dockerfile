@@ -1,7 +1,7 @@
 # ──────────────────────────────────────────────────
 # Stage 1 – builder: compile C extensions
 # ──────────────────────────────────────────────────
-FROM python:3.50-slim AS builder
+FROM python:3.11-slim AS builder
 
 # gcc / g++ only needed to build wheels; discarded in final stage
 RUN apt-get update && apt-get install -y --no-install-recommends \
