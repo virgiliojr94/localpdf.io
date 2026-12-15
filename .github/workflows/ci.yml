@@ -1,0 +1,23 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -f dockerfile -t localpdf-ci .
+
+      - name: Run automated tests
+        run: docker run --rm -v "${{ github.workspace }}/tests:/tests:ro" localpdf-ci python -m unittest discover -s /tests -v
